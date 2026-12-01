@@ -1,0 +1,21 @@
+.store-header { padding: 24rpx 32rpx 0; background: #fff; }
+.brand-mark { font-size: 26rpx; font-weight: 600; border-left: 6rpx solid #167c70; padding-left: 14rpx; }
+.header-actions { display: flex; align-items: center; max-width: 430rpx; }
+.orders-link { color: #5b6469; background: transparent; font-size: 24rpx; padding: 0; line-height: 60rpx; margin-left: 24rpx; max-width: 220rpx; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.store-title { font-size: 44rpx; font-weight: 600; line-height: 1.55; margin-top: 26rpx; }
+.accent { display: block; color: #167c70; }
+.store-intro { color: #737b80; font-size: 24rpx; margin: 14rpx 0 32rpx; }
+.service-strip { display: flex; justify-content: space-between; border-top: 1rpx solid #eceeee; padding: 24rpx 0; font-size: 22rpx; color: #5b6469; }
+.categories { display: flex; background: #fff; padding: 0 32rpx; position: sticky; top: 0; z-index: 5; border-bottom: 1rpx solid #e7eaea; }
+.category { flex: 1; text-align: center; color: #7a8186; font-size: 28rpx; padding: 28rpx 0 24rpx; border-bottom: 4rpx solid transparent; }
+.category.selected { color: #171d20; font-weight: 600; border-bottom-color: #167c70; }
+.catalog { padding: 30rpx 28rpx; }
+.catalog-heading { margin-bottom: 26rpx; }.catalog-heading .section-title { margin-bottom: 8rpx; }
+.count { font-size: 22rpx; color: #7a8186; }
+.product-card { overflow: hidden; background: #fff; border: 1rpx solid #e4e8e7; border-radius: 12rpx; margin-bottom: 26rpx; }
+.product-media { position: relative; height: 310rpx; background: #111415; }
+.product-media image { width: 100%; height: 100%; }
+.media-label { position: absolute; top: 20rpx; left: 22rpx; padding: 5rpx 9rpx; font-size: 18rpx; color: #eee; background: rgba(0,0,0,.5); }
+.product-body { padding: 26rpx; }.product-name { font-size: 32rpx; font-weight: 600; flex: 1; }.product-arrow { font-size: 32rpx; color: #167c70; margin-left: 12rpx; }
+.product-desc { margin-top: 12rpx; line-height: 1.7; }.product-bottom { margin-top: 24rpx; padding-top: 22rpx; border-top: 1rpx solid #edf0ef; }
+.daily-hint { font-size: 21rpx; color: #8b9296; margin-top: 8rpx; }.catalog-end { text-align: center; font-size: 22rpx; color: #92999b; margin: 36rpx 0; }

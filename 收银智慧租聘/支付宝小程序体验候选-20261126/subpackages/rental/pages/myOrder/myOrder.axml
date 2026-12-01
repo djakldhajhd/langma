@@ -1,0 +1,16 @@
+<view class="page">
+  <view class="title">我的订单</view>
+  <view class="tabs"><view a:for="{{tabs}}" a:key="value" class="tab {{active === item.value ? 'active' : ''}}" data-value="{{item.value}}" onTap="filter">{{item.label}}</view></view>
+  <view a:if="{{loading}}" class="empty">加载中</view>
+  <view a:elif="{{error}}" class="empty" onTap="reload">{{error}}，点击重试</view>
+  <view a:elif="{{!visible.length}}" class="empty">暂无{{activeLabel}}订单<button class="outline browse" onTap="browse">去选设备</button></view>
+  <view class="order" a:for="{{visible}}" a:key="id">
+    <view class="row order-top"><text class="order-id">{{item.id}}</text><text class="status {{item.status}}">{{item.statusText}}</text></view>
+    <view class="equipment" data-id="{{item.id}}" onTap="openDetail"><image src="{{item.image}}" mode="aspectFit" lazy-load="{{index > 0}}" data-src="{{item.image}}" onError="imageError" /><view><view class="name">{{item.name}}</view><view class="muted" a:if="{{item.billingMode === 'manual_installment'}}">交付起始日期 {{item.start}}</view><view class="muted" a:else>{{item.start}} 至 {{item.end}}</view><view class="muted details">{{item.leaseText}}</view><view class="muted details">标准押金</view></view></view>
+    <view a:if="{{item.sn}}" class="muted sn">SN：{{item.sn}}</view>
+    <view class="row"><text class="muted">{{item.billingMode === 'manual_installment' ? '合同总额（含押金）' : '订单金额（含押金）'}}</text><text class="amount">¥{{item.totalText}}</text></view>
+    <block a:if="{{item.billingMode === 'manual_installment'}}"><view class="row"><text class="muted">首付（第一期加押金）</text><text>¥{{item.initialText}}</text></view><view class="row"><text class="muted">剩余期款</text><text>¥{{item.remainingRentText}}</text></view><view class="muted details" a:if="{{item.remainingRentAmount > 0}}">下期到期：{{item.nextDueAtText}}（北京时间）</view><view class="muted details">{{item.ownershipText}} · {{item.depositRefundStatusText}}</view><view class="muted details" a:if="{{item.status === 'cancelling'}}">交易仍待确认，库存继续保留，请到详情查询取消结果。</view></block>
+    <view a:if="{{item.refundText}}" class="refund-summary">{{item.refundText}}</view>
+    <view class="actions"><button class="outline" data-id="{{item.id}}" onTap="openDetail">{{item.canResumePayment ? '继续付款 / 切换方式' : '查看详情'}}</button><button a:if="{{item.status === 'pending_pay' && !item.canResumePayment}}" class="primary" disabled="{{busy}}" data-id="{{item.id}}" onTap="pay">继续支付</button><button a:if="{{item.billingMode === 'manual_installment' && item.canPayInstallment}}" class="primary" disabled="{{busy}}" data-id="{{item.id}}" data-purpose="installment" onTap="pay">支付本期</button><button a:if="{{item.billingMode === 'manual_installment' && item.canPayoff}}" class="outline" disabled="{{busy}}" data-id="{{item.id}}" data-purpose="payoff" onTap="pay">提前付清</button></view>
+  </view>
+</view>

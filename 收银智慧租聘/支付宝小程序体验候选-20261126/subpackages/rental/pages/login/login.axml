@@ -1,0 +1,19 @@
+<view class="login-page">
+  <view class="login-card">
+    <view class="brand-mark">收银设备租赁</view>
+    <view class="login-title">支付宝授权登录</view>
+    <view class="login-desc">授权后可查看订单、提交租赁申请，并用于后续商家联系确认。</view>
+    <view class="user-preview" a:if="{{user}}">
+      <image a:if="{{user.avatar}}" src="{{user.avatar}}" mode="aspectFill" data-src="{{user.avatar}}" onError="imageError" />
+      <view a:else class="avatar-placeholder">{{user.nickName.slice(0, 1)}}</view>
+      <view>
+        <view class="user-name">{{user.nickName}}</view>
+        <view class="muted">已完成授权</view>
+      </view>
+    </view>
+    <button a:if="{{!user}}" class="primary login-button" loading="{{loading}}" disabled="{{loading}}" onTap="login">授权并登录</button>
+    <button a:else class="primary login-button" onTap="goBack">继续使用</button>
+    <button a:if="{{user}}" class="outline logout-button" onTap="logout">退出登录</button>
+    <view class="login-note">仅获取支付宝授权信息用于小程序登录。正式后端接入时，授权码需由服务端换取用户身份。</view>
+  </view>
+</view>

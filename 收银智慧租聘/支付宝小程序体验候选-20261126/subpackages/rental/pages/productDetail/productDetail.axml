@@ -1,0 +1,29 @@
+<view class="detail" a:if="{{device}}">
+  <view class="gallery">
+    <swiper class="product-swiper" autoplay="{{autoplay}}" circular="{{true}}" interval="4000" duration="400" current="{{current}}" onChange="slideChange">
+      <swiper-item a:for="{{device.gallery}}" a:key="*this"><image src="{{item}}" mode="aspectFit" class="gallery-image" lazy-load="{{index > 0}}" data-src="{{item}}" data-index="{{index}}" onError="imageError" onTap="previewImage" /></swiper-item>
+    </swiper>
+    <view class="gallery-meta"><text>{{device.model}}</text><view class="gallery-controls"><button class="play-toggle" onTap="toggleAutoplay">{{autoplay ? 'Ⅱ' : '▷'}}</button><text>{{current + 1}} / {{device.gallery.length}}</text></view></view>
+  </view>
+  <view class="product-introduction">
+    <view class="row"><view><text class="price">¥{{periodPriceText}}</text><text class="muted"> / 期 / 台</text></view><text class="muted">{{bill.billingMode === 'manual_installment' ? '顾客手动支付后续期款' : '每期固定 30 天'}}</text></view>
+    <view class="detail-name">{{device.name}}</view><view class="intro-copy">{{device.intro}}</view>
+    <view class="feature-tags"><text a:for="{{device.tags}}" a:key="*this">{{item}}</text></view>
+    <view class="deposit-line"><text>标准押金 ¥{{depositPrice}} / 台</text></view>
+  </view>
+  <view class="detail-section">
+    <view class="section-title">{{bill.billingMode === 'manual_installment' ? '分期方案' : '租赁方案'}}</view>
+    <block a:if="{{device.configuration}}"><view class="option-label">规格</view><view class="specification">{{device.configuration}}</view></block>
+    <view class="row option-heading"><text class="option-label">租期</text><text class="muted">1 期 = 30 天</text></view>
+    <view class="period-options"><view a:for="{{periods}}" a:key="*this" class="period-option {{period === item ? 'is-selected' : ''}}" data-period="{{item}}" onTap="selectPeriod"><view>{{item}} 期</view><text>{{item * 30}} 天</text></view></view>
+    <view class="row quantity-row"><view><view class="option-label">租赁数量</view><view class="muted stock">可租 {{device.stock}} 台</view></view><view class="stepper"><button disabled="{{quantity <= 1}}" onTap="decrease">−</button><text>{{quantity}}</text><button disabled="{{quantity >= device.stock}}" onTap="increase">＋</button></view></view>
+    <view class="lease-summary"><view class="row"><text>{{period}} 期 · {{quantity}} 台</text><text>{{bill.billingMode === 'manual_installment' ? '全部期款' : '总租金'}} ¥{{bill.rentText}}</text></view><view class="muted" a:if="{{bill.billingMode === 'manual_installment'}}">第一期 ¥{{bill.periodRentText}}，押金 ¥{{bill.payableDepositText || bill.depositText}}，本次支付 ¥{{bill.currentPaymentText}}。后续每隔 30 天到期，主动支付；全部付清后设备归您所有并退押。</view><view class="muted" a:else>租金按所选租期一次性支付，押金在确认订单时单列。</view></view>
+  </view>
+  <view class="detail-section"><view class="section-title">商品详情</view>
+    <view class="feature" a:for="{{device.features}}" a:key="title"><view class="feature-number">0{{index + 1}}</view><view class="feature-title">{{item.title}}</view><view class="intro-copy">{{item.text}}</view><image class="feature-image" src="{{device.gallery[index]}}" mode="aspectFit" lazy-load="{{true}}" data-src="{{device.gallery[index]}}" onError="imageError" /></view>
+  </view>
+  <view class="detail-section"><view class="section-title">规格参数</view><view a:for="{{device.specs}}" a:key="label" class="spec-row"><text>{{item.label}}</text><text>{{item.value}}</text></view></view>
+  <view class="detail-section rental-notes"><view class="section-title">{{bill.billingMode === 'manual_installment' ? '分期付款说明' : '租赁须知'}}</view><block a:if="{{bill.billingMode === 'manual_installment'}}"><view>首付仅含第一期期款与押金，不自动扣款。</view><view>后续账单从首付到账起每隔 30 天到期，多期逾期逐期补缴。</view><view>提前付清需支付全部剩余期款，不打折、不抵扣押金。</view><view>全部付清后设备归您所有，押金原路退还，到账以退款结果为准。</view></block><block a:else><view>01 / 租期按 30 天为一期，起租日计入租赁天数。</view><view>02 / 本订单按标准押金结算。</view><view>03 / 到期归还后进行设备验收，押金结算以实际合同为准。</view><view>04 / 提前归还、运费及软件服务范围，请以下单合同为准。</view></block></view>
+  <view class="detail-footer"><view><view class="muted">{{bill.billingMode === 'manual_installment' ? '本次支付 · 第一期加押金' : '总租金'}} · {{period}} 期</view><view class="footer-price">¥{{bill.billingMode === 'manual_installment' ? bill.currentPaymentText : bill.rentText}}</view></view><button class="primary" disabled="{{!periods.length}}" onTap="rent">{{bill.billingMode === 'manual_installment' ? '确认分期' : '确认租赁'}}</button></view>
+</view>
+<view class="empty" a:else>商品暂不可用<button onTap="goHome">返回选购</button></view>

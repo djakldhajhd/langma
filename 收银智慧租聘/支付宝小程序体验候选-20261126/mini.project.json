@@ -1,0 +1,19 @@
+{
+  "format": 2,
+  "uploadExclude": [
+    "admin/**",
+    "cloud/**",
+    "docs/**",
+    "scripts/**",
+    ".git/**",
+    ".worktrees/**",
+    ".superpowers/**",
+    ".claude/**",
+    ".mini-ide/**",
+    "README.md",
+    ".gitignore",
+    "config/runtime.example.js"
+  ],
+  "miniprogramRoot": "./",
+  "cloudbaseRoot": "cloud"
+}

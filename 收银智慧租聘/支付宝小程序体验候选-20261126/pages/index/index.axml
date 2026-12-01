@@ -1,0 +1,24 @@
+<view class="store">
+  <view class="store-header">
+    <view class="row"><view class="brand-mark">设备租赁</view><view class="header-actions"><button class="orders-link" onTap="openLogin">{{user ? user.nickName : '授权登录'}}</button><button class="orders-link" onTap="openOrders">我的订单</button></view></view>
+    <view class="store-title">让好设备，<text class="accent">为生意所用。</text></view>
+    <view class="store-intro">收银 · 打印 · 门店配套</view>
+    <view class="service-strip"><text>按期灵活租</text><text>每期 30 天</text><text>标准押金</text></view>
+  </view>
+  <view class="categories"><view a:for="{{categories}}" a:key="id" class="category {{active === item.id ? 'selected' : ''}}" data-id="{{item.id}}" onTap="chooseCategory">{{item.name}}</view></view>
+  <view class="catalog">
+    <view a:if="{{loading}}" class="muted">正在加载商品…</view>
+    <view a:elif="{{error}}" class="muted">{{error}}，请稍后重试</view>
+    <view a:elif="{{!categories.length}}" class="muted">暂无上架分类</view>
+    <view a:elif="{{!devices.length}}" class="muted">该分类暂无上架商品</view>
+    <view class="row catalog-heading"><view><view class="section-title">{{categoryName}}</view><view class="muted">{{categorySubtitle}}</view></view><text class="count">{{devices.length}} 款</text></view>
+    <view class="product-card" a:for="{{devices}}" a:key="id" data-id="{{item.id}}" onTap="rent">
+      <view class="product-media"><image src="{{item.image}}" mode="aspectFit" lazy-load="{{index > 0}}" data-src="{{item.image}}" onError="imageError" /><text class="media-label">{{item.model}}</text></view>
+      <view class="product-body"><view class="row"><text class="product-name">{{item.name}}</text><text class="product-arrow">↗</text></view>
+        <view class="muted product-desc">{{item.desc}}</view>
+        <view class="row product-bottom"><view><text class="price">¥{{item.periodPriceText}}</text><text class="muted">{{item.billingMode === 'manual_installment' ? ' 起 / 期' : ' / 期'}}</text></view><text class="muted">押金另计</text></view>
+      </view>
+    </view>
+    <view class="catalog-end">依需求选择，让经营更轻松</view>
+  </view>
+</view>

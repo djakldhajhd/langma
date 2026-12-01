@@ -1,0 +1,25 @@
+.summary { display: flex; align-items: center; padding-bottom: 28rpx; }
+.summary image { width: 180rpx; height: 150rpx; margin-right: 24rpx; flex-shrink: 0; }
+.summary .section-title { margin-bottom: 12rpx; }
+.form-section { background: #fff; margin: 0 -28rpx 20rpx; padding: 28rpx; }
+.field { min-height: 76rpx; display: flex; align-items: center; justify-content: space-between; }
+.date-value { color: #167c70; }
+.hint { margin-top: 10rpx; font-size: 22rpx; }
+.sn-row { display: flex; align-items: center; }
+.sn-row input { min-width: 0; flex: 1; font-size: 26rpx; }
+.sn-row button { width: 120rpx; margin-left: 20rpx; }
+.input-row { min-height: 82rpx; display: flex; align-items: center; border-bottom: 1rpx solid #edf0f3; }
+.input-row:last-child { border-bottom: 0; }
+.input-row text { width: 120rpx; color: #48514d; flex-shrink: 0; }
+.input-row input { min-width: 0; flex: 1; font-size: 26rpx; }
+.total { border-top: 1rpx solid #edf0f3; margin-top: 16rpx; padding-top: 18rpx; }
+.submit { width: 100%; margin-top: 30rpx; }
+.period-options { display: flex; margin: 20rpx -6rpx; }
+.period-option { flex: 1; min-width: 0; margin: 0 6rpx; padding: 18rpx 0; border: 1rpx solid #e2e7e5; border-radius: 6rpx; text-align: center; font-size: 28rpx; line-height: 1.6; }
+.period-option text { font-size: 22rpx; color: #8b9490; }
+.period-option.is-selected { border-color: #167c70; color: #167c70; background: #f0f7f4; }
+.quantity-row { margin-top: 24rpx; }
+.stepper { display: flex; align-items: center; height: 62rpx; border: 1rpx solid #e2e7e5; }
+.stepper button { width: 62rpx; height: 60rpx; line-height: 60rpx; padding: 0; background: #f4f7f5; font-size: 30rpx; }
+.stepper text { width: 68rpx; text-align: center; }
+.summary .muted { margin-bottom: 12rpx; font-size: 23rpx; }

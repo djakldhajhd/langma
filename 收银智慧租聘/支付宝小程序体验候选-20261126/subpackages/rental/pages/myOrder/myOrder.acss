@@ -1,0 +1,16 @@
+.tabs { display: flex; margin: 24rpx -28rpx; padding: 0 16rpx; background: #fff; }
+.tab { flex: 1; text-align: center; font-size: 24rpx; padding: 26rpx 0; border-bottom: 4rpx solid transparent; color: #76818d; }
+.active { color: #1677ff; border-bottom-color: #1677ff; font-weight: 600; }
+.order { background: #fff; border: 1rpx solid #e7ebef; border-radius: 12rpx; padding: 24rpx; margin-bottom: 24rpx; }
+.order-top { border-bottom: 1rpx solid #edf0f3; padding-bottom: 20rpx; }
+.order-id { color: #76818d; font-size: 20rpx; word-break: break-all; flex: 1; padding-right: 12rpx; }
+.status { font-size: 24rpx; flex-shrink: 0; }
+.pending { color: #dd7821; }.renting { color: #1677ff; }.returned { color: #168763; }.finished { color: #76818d; }
+.equipment { display: flex; align-items: center; margin: 24rpx 0; }
+.equipment image { width: 130rpx; height: 120rpx; margin-right: 20rpx; flex-shrink: 0; }
+.name { font-size: 28rpx; font-weight: 600; margin-bottom: 12rpx; }
+.equipment .muted { font-size: 22rpx; }.details { margin-top: 10rpx; }
+.amount { font-size: 32rpx; font-weight: 600; }.sn { margin-bottom: 20rpx; word-break: break-all; }
+.actions { display: flex; justify-content: flex-end; margin-top: 24rpx; }.actions button { min-width: 160rpx; margin-left: 14rpx; }
+.refund-summary { color: #168763; background: #edf8f3; padding: 14rpx 18rpx; margin-top: 18rpx; font-size: 23rpx; }
+.browse { margin: 28rpx auto; width: 230rpx; }

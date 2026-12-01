@@ -1,0 +1,21 @@
+<view class="page" a:if="{{device}}">
+  <view class="summary"><image src="{{device.image}}" mode="aspectFit" data-src="{{device.image}}" onError="imageError" /><view><view class="section-title">{{device.name}}</view><view class="muted">{{device.configuration}}</view><text class="price">¥{{periodPriceText}}</text><text class="muted"> / 期 / 台</text></view></view>
+  <view class="form-section"><view class="section-title">{{bill.billingMode === 'manual_installment' ? '分期期数与交付时间' : '租赁时间'}}</view>
+    <view class="field" onTap="chooseStart"><text>起租日期</text><text class="date-value">{{start}} ›</text></view>
+    <view class="period-options"><view a:for="{{periods}}" a:key="*this" class="period-option {{period === item ? 'is-selected' : ''}}" data-period="{{item}}" onTap="selectPeriod"><view>{{item}} 期</view><text>{{item * 30}} 天</text></view></view>
+    <view class="field" a:if="{{bill.billingMode !== 'manual_installment'}}"><text>归还日期</text><text>{{end}}</text></view>
+    <view class="muted hint" a:if="{{bill.billingMode === 'manual_installment'}}">后续账单从首付到账起，每隔 30 天到期。付清后设备归您所有并退押，无需到期归还。</view>
+    <view class="muted hint" a:else>1 期按 30 天，共 {{bill.days}} 天（含起租日）</view>
+    <view class="field quantity-row"><text>租赁数量</text><view class="stepper"><button disabled="{{quantity <= 1 || submitting}}" onTap="decrease">−</button><text>{{quantity}}</text><button disabled="{{quantity >= device.stock || submitting}}" onTap="increase">＋</button></view></view>
+  </view>
+  <view class="form-section"><view class="section-title">押金方式</view><view class="field"><view><view>标准押金</view><view class="muted hint">押金与租金一同支付，金额见费用明细。</view></view></view></view>
+  <view class="form-section"><view class="section-title">收货信息</view>
+    <view class="input-row"><text>联系人</text><input value="{{contactName}}" maxlength="50" placeholder="请输入联系人姓名" onInput="inputContactName" /></view>
+    <view class="input-row"><text>手机号</text><input value="{{contactPhone}}" maxlength="11" type="number" placeholder="请输入手机号" onInput="inputContactPhone" /></view>
+    <view class="input-row"><text>地址</text><input value="{{addressDetail}}" maxlength="120" placeholder="请输入详细收货地址" onInput="inputAddressDetail" /></view>
+  </view>
+  <view class="form-section"><view class="section-title">设备 SN 码</view><view class="sn-row"><input value="{{sn}}" maxlength="64" placeholder="选填，可手动输入或扫码" onInput="inputSN" /><button class="outline" onTap="scan">扫码</button></view></view>
+  <view class="form-section"><view class="section-title">订单备注</view><view class="sn-row"><input value="{{remark}}" maxlength="200" placeholder="选填，如配送时间或门店说明" onInput="inputRemark" /></view></view>
+  <view class="form-section"><view class="section-title">费用明细</view><view class="field"><text class="muted">{{bill.billingMode === 'manual_installment' ? '第一期' : '每期租金'}}（{{quantity}} 台）</text><text>¥{{bill.periodRentText}}</text></view><view class="field"><text class="muted">{{bill.billingMode === 'manual_installment' ? '全部期款' : '总租金'}} · {{period}} 期</text><text>¥{{bill.rentText}}</text></view><view class="field"><text class="muted">押金</text><text>¥{{bill.payableDepositText || bill.depositText}}</text></view><view class="field" a:if="{{bill.billingMode === 'manual_installment'}}"><text>合同总额（含押金）</text><text>¥{{bill.totalText}}</text></view><view class="field total"><text>{{bill.billingMode === 'manual_installment' ? '本次支付' : '应付合计'}}</text><text class="price">¥{{bill.billingMode === 'manual_installment' ? bill.currentPaymentText : bill.totalText}}</text></view><view class="muted hint" a:if="{{bill.billingMode === 'manual_installment'}}">本次只支付第一期与标准押金。后续期款由您主动支付，不自动扣款；也可提前付清全部剩余期款。</view><view class="muted hint" a:else>本次一次性支付租金及标准押金，金额以费用明细为准。</view></view>
+  <button class="primary submit" loading="{{submitting}}" disabled="{{submitting}}" onTap="submit">{{bill.billingMode === 'manual_installment' ? '提交订单并支付首付' : '提交订单并支付'}}</button>
+</view>
